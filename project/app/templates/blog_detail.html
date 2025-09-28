@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <div class="card shadow-sm">
+
+    <!-- Fixed-size image container -->
+    {% if blog.photo %}
+    <div style="width: 100%; height: 300px; overflow: hidden;">
+        <img src="{{ blog.photo.url }}" alt="Blog Image" 
+             style="width: 80%; height: 100%; object-fit: cover;">
+    </div>
+    {% endif %}
+
+    <div class="card-body text-dark">
+      <!-- Blog Title / Author -->
+      <h2 class="card-title text-center mb-3">{{ blog.user.username }}</h2>
+
+      <!-- Blog Content -->
+      <p class="card-text" style="font-size: 1.1rem; line-height: 1.6; white-space: pre-wrap; color: #000;">
+        {{ blog.content }}
+      </p>
+
+      <!-- Buttons for author -->
+      {% if blog.user == user %}
+      <div class="d-flex justify-content-center mt-4 gap-2">
+        <a href="{% url 'blog_edit' blog.id %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'blog_delete' blog.id %}" class="btn btn-danger">Delete</a>
+      </div>
+      {% endif %}
+
+      <!-- Back button -->
+      <div class="mt-4 text-center">
+        <a href="{% url 'blog_list' %}" class="btn btn-secondary">Back to Blogs</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock content %}

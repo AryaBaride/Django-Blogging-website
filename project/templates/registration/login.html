@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Full-page overlay -->
+<div class="d-flex justify-content-center" style="min-height: 10vh; padding-top: 80px; padding-bottom: 80px;">
+
+  <!-- Transparent Modal Box -->
+  <div class="card p-4 shadow" 
+       style="background-color: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(10px); max-width: 400px; width: 100%;">
+    
+    <h2 class="text-center mb-4 text-white">Login</h2>
+
+    <form method="POST" >
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="text-center mt-3">
+        <button type="submit" class="btn btn-primary w-40" >Login</button>
+        </div>
+    </form>
+
+    <p class="text-center mt-3 text-white">
+        Don't have an account? <a href="{% url 'register' %}" class="text-info">Register here</a>
+    </p>
+  </div>
+
+</div>
+{% endblock content %}
